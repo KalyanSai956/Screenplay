@@ -17,6 +17,7 @@ EXT. TRAIN STATION - NIGHT
 A light moves through the rain.`;
 
 const storageKey = "screenplay-writer.draft.v1";
+const themeKey = "screenplay-writer.theme";
 const fields = {
   title: document.querySelector("#draft-title"),
   writer: document.querySelector("#draft-writer"),
@@ -28,11 +29,33 @@ const workspace = document.querySelector("#workspace");
 const screenplay = document.querySelector("#screenplay");
 const previewState = document.querySelector("#preview-state");
 const saveStatus = document.querySelector("#save-status");
+const themeButton = document.querySelector("#theme-button");
 const downloadButton = document.querySelector("#download-button");
 const printButton = document.querySelector("#print-button");
 const importFile = document.querySelector("#import-file");
 const viewButtons = document.querySelectorAll(".view-switch button");
 const timeFormat = new Intl.DateTimeFormat(undefined, { timeStyle: "short" });
+
+function setTheme(dark) {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  themeButton.setAttribute("aria-pressed", dark);
+}
+
+try {
+  setTheme(localStorage.getItem(themeKey) === "dark");
+} catch {
+  // The theme can still be changed when browser storage is unavailable.
+}
+
+themeButton.addEventListener("click", () => {
+  const dark = themeButton.getAttribute("aria-pressed") !== "true";
+  setTheme(dark);
+  try {
+    localStorage.setItem(themeKey, dark ? "dark" : "light");
+  } catch {
+    // Keep the selected theme for the current page.
+  }
+});
 
 function readFields() {
   return Object.fromEntries(Object.entries(fields).map(([name, field]) => [name, field.value]));
