@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Write, preview, and print your screenplay in your browser.">
+  <title>Screenplay Writer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">SW</span>
+        <h1>Screenplay Writer</h1>
+      </div>
+      <div class="actions" aria-label="Draft actions">
+        <button type="button" id="import-button">Import draft</button>
+        <button type="button" id="download-button" disabled>Download editable draft</button>
+        <button type="button" class="primary" id="print-button" disabled>Print / Save as PDF</button>
+        <input type="file" id="import-file" accept=".fountain,.txt,text/plain" hidden>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace" id="workspace" data-view="write">
+    <div class="workspace-bar">
+      <p class="save-status" id="save-status" role="status">Drafts save in this browser</p>
+      <div class="view-switch" role="group" aria-label="Workspace view">
+        <button type="button" data-view="write" aria-controls="write-pane" aria-pressed="true">Write</button>
+        <button type="button" data-view="preview" aria-controls="preview-pane" aria-pressed="false">Preview</button>
+      </div>
+    </div>
+
+    <div class="panes">
+      <section class="pane write-pane" id="write-pane" aria-labelledby="write-heading">
+        <div class="pane-heading">
+          <h2 id="write-heading"><label for="script">Write</label></h2>
+          <button type="button" class="text-button" id="example-button">Use example</button>
+        </div>
+        <textarea id="script" spellcheck="true" placeholder="INT. LOCATION - DAY&#10;&#10;Start your story here…" aria-describedby="syntax-summary"></textarea>
+        <details class="editor-details" id="title-details">
+          <summary>Title page <span>Optional</span></summary>
+          <div class="fields">
+            <label>Screenplay title <textarea id="draft-title" rows="1"></textarea></label>
+            <label>Writer <textarea id="draft-writer" rows="1"></textarea></label>
+            <label>Contact details <textarea id="draft-contact" rows="3"></textarea></label>
+          </div>
+        </details>
+        <details class="editor-details">
+          <summary id="syntax-summary">Quick syntax guide</summary>
+          <div class="syntax">
+            <p>Type everything against the left edge. The preview handles the spacing and indentation.</p>
+            <dl>
+              <div><dt>Scene heading</dt><dd>Start each scene with where and when it happens. Use <code>INT.</code> for inside and <code>EXT.</code> for outside. Add the location, a dash, and the time of day, as in <code>INT. TRAIN STATION - NIGHT</code>. Leave a blank line after the heading.</dd></div>
+              <div><dt>Action</dt><dd>Describe what the audience can see or hear. Write it like a normal paragraph and leave a blank line after it.</dd></div>
+              <div><dt>Character and dialogue</dt><dd>After a blank line, type the speaker’s name in capital letters, like <code>MIRA</code>. Type what they say directly below the name. Leave a blank line before the next speaker or action.</dd></div>
+              <div><dt>Parenthetical</dt><dd>To show how a line is said, put a short direction such as <code>(quietly)</code> on its own line between the name and the dialogue. Keep those lines together with no blank lines.</dd></div>
+              <div><dt>Transition</dt><dd>If you want to show how one scene moves to the next, type <code>CUT TO:</code> on its own line with a blank line above and below it.</dd></div>
+            </dl>
+            <h3>What to type</h3>
+            <pre><code id="syntax-example"></code></pre>
+            <p>Choose <strong>Use example</strong> above the writing area to load this scene and see how it formats.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="pane preview-pane" id="preview-pane" aria-labelledby="preview-heading">
+        <div class="pane-heading">
+          <h2 id="preview-heading">Preview</h2>
+          <span class="preview-state" id="preview-state">Example screenplay</span>
+        </div>
+        <div class="preview-scroll">
+          <div id="screenplay" aria-label="Formatted screenplay"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <noscript>Enable JavaScript to write, save, and preview your screenplay.</noscript>
+</body>
+</html>
